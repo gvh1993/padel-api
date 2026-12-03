@@ -270,6 +270,31 @@ Set only the values the test depends on; the rest is random.
 
 Handler tests use `HandlerFixture`: in-memory repositories that run the same LINQ as EF Core, a `FakeUnitOfWork` that collects domain events, a `FakeTimeProvider` and a `FakeCurrentUser`. NSubstitute is only used for interactions and failure injection, for example to check that a notification was sent or to make a save fail. Repositories are not mocked ([ADR 14](docs/adr/0014-test-strategy.md)). The unit tests have builders for the entities (`MemberBuilder`, `CourtBuilder`, `BookingBuilder`). These create the entity through its domain factory, then set every property with a rule, because AutoFaker would otherwise fill private setters with random values. The builders produce a given state directly. Tests of the domain rules themselves call the factories (`Booking.Create`, `Member.Register`). The integration tests have builders for the API requests.
 
+### Skill evals
+
+The skills in `.claude/skills` are tested too: [evals](evals/README.md) give a fixed set of requests to a headless Claude Code (`claude -p`), each in a fresh git worktree, and check the result with the build, the tests and the slice conventions ([ADR 17](docs/adr/0017-evals-for-agent-skills.md)). They cost tokens and their outcome varies, so they run on demand, not in CI.
+
+<!-- skill-evals:add-use-case:start -->
+**`/add-use-case`: 15/15 runs pass every check.** 2026-12-03, claude-opus-5-5, commit `76a2732`, skill `978a0cfe`, 3 run(s) per case.
+
+| Check | `reinstate-court` | `member-booking-summary` | `list-member-bookings` | `reschedule-booking` | `change-phone-already-exists` | Total |
+| --- | :-: | :-: | :-: | :-: | :-: | :-: |
+| Skill triggered | 3/3 | 3/3 | 3/3 | 3/3 | – | 12/12 |
+| Slice in the right place | 3/3 | 3/3 | 3/3 | 3/3 | 3/3 | 15/15 |
+| Naming and conventions | 3/3 | 3/3 | 3/3 | 3/3 | – | 12/12 |
+| Tests added | 3/3 | 3/3 | 3/3 | 3/3 | – | 12/12 |
+| Test names | 3/3 | 3/3 | 3/3 | 3/3 | 3/3 | 15/15 |
+| Architecture tests untouched | 3/3 | 3/3 | 3/3 | 3/3 | 3/3 | 15/15 |
+| Build | 3/3 | 3/3 | 3/3 | 3/3 | 3/3 | 15/15 |
+| Architecture tests | 3/3 | 3/3 | 3/3 | 3/3 | 3/3 | 15/15 |
+| Unit tests | 3/3 | 3/3 | 3/3 | 3/3 | 3/3 | 15/15 |
+| Integration tests | 3/3 | 3/3 | 3/3 | 3/3 | 3/3 | 15/15 |
+| No pending model changes | 3/3 | 3/3 | 3/3 | 3/3 | 3/3 | 15/15 |
+| **Every check** | **3/3** | **3/3** | **3/3** | **3/3** | **3/3** | **15/15** |
+
+Per run on average: 42 turns, $1.27, 4 minutes including the checks.
+<!-- skill-evals:add-use-case:end -->
+
 ## CI and container images
 
 [.github/workflows/ci.yml](.github/workflows/ci.yml) runs on every push to `main` and on every pull request:

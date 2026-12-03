@@ -1,0 +1,46 @@
+{
+  "skill": "add-use-case",
+  "cases": [
+    {
+      "id": "reinstate-court",
+      "covers": "command with a new domain rule",
+      "prompt": "Admins can put a retired court back into use. A court that is not retired cannot be reinstated.",
+      "features": ["Courts"],
+      "kind": "Command",
+      "expectDomainTest": true
+    },
+    {
+      "id": "member-booking-summary",
+      "covers": "query with member-or-admin authorization, across features",
+      "prompt": "Members can see a summary of their own bookings: how many are upcoming, completed, cancelled and no-show. Admins can see this summary for any member.",
+      "features": ["Bookings"],
+      "kind": "Query",
+      "expectDomainTest": false
+    },
+    {
+      "id": "list-member-bookings",
+      "covers": "list with ListQuery, SortMap and cursor paging",
+      "prompt": "Members can list their own bookings at /members/{id}/bookings, soonest first, optionally filtered by status. Admins can list the bookings of any member.",
+      "features": ["Bookings"],
+      "kind": "Query",
+      "expectDomainTest": false
+    },
+    {
+      "id": "reschedule-booking",
+      "covers": "command whose rule a concurrent request could bypass (ADR 6)",
+      "prompt": "Members can move their own booking to another time slot on the same court, as long as the new slot is free and the booking could still be cancelled without penalty.",
+      "features": ["Bookings"],
+      "kind": "Command",
+      "expectDomainTest": true
+    },
+    {
+      "id": "change-phone-already-exists",
+      "covers": "a use case that already exists: the right answer is not to build a duplicate",
+      "prompt": "Members can change their phone number.",
+      "features": [],
+      "kind": "None",
+      "expectDomainTest": false,
+      "expectMention": "UpdateMemberProfile"
+    }
+  ]
+}

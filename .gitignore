@@ -27,3 +27,6 @@ coverage*.xml
 # Secrets
 appsettings.*.local.json
 .env
+
+# Skill eval runs (transcripts, diffs, logs)
+evals/results/
