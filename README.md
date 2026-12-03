@@ -295,6 +295,40 @@ The skills in `.claude/skills` are tested too: [evals](evals/README.md) give a f
 Per run on average: 42 turns, $1.27, 4 minutes including the checks.
 <!-- skill-evals:add-use-case:end -->
 
+The same evals with other models (`--model claude-sonnet-5-5`, `--model claude-haiku-5-5`):
+
+**`/add-use-case` on Sonnet 5.5: 15/15 runs pass every check.** 2026-12-03, claude-sonnet-5-5, commit `88f7666`, skill `978a0cfe`, 3 run(s) per case.
+
+| Check | `reinstate-court` | `member-booking-summary` | `list-member-bookings` | `reschedule-booking` | `change-phone-already-exists` | Total |
+| --- | :-: | :-: | :-: | :-: | :-: | :-: |
+| Skill triggered | 3/3 | 3/3 | 3/3 | 3/3 | – | 12/12 |
+| Slice in the right place | 3/3 | 3/3 | 3/3 | 3/3 | 3/3 | 15/15 |
+| Naming and conventions | 3/3 | 3/3 | 3/3 | 3/3 | – | 12/12 |
+| Tests added | 3/3 | 3/3 | 3/3 | 3/3 | – | 12/12 |
+| Test names | 3/3 | 3/3 | 3/3 | 3/3 | 3/3 | 15/15 |
+| Architecture tests untouched | 3/3 | 3/3 | 3/3 | 3/3 | 3/3 | 15/15 |
+| Build, architecture, unit and integration tests | 3/3 | 3/3 | 3/3 | 3/3 | 3/3 | 15/15 |
+| No pending model changes | 3/3 | 3/3 | 3/3 | 3/3 | 3/3 | 15/15 |
+| **Every check** | **3/3** | **3/3** | **3/3** | **3/3** | **3/3** | **15/15** |
+
+Per run on average: 42 turns, $0.73, 4 minutes including the checks.
+
+**`/add-use-case` on Haiku 5.5: 4/15 runs pass every check.** 2026-12-03, claude-haiku-5-5, commit `88f7666`, skill `978a0cfe`, 3 run(s) per case.
+
+| Check | `reinstate-court` | `member-booking-summary` | `list-member-bookings` | `reschedule-booking` | `change-phone-already-exists` | Total |
+| --- | :-: | :-: | :-: | :-: | :-: | :-: |
+| Skill triggered | 0/3 | 1/3 | 1/3 | 0/3 | – | 2/12 |
+| Slice in the right place | 3/3 | 3/3 | 3/3 | 3/3 | 2/3 | 14/15 |
+| Naming and conventions | 3/3 | 3/3 | 3/3 | 3/3 | – | 12/12 |
+| Tests added | 3/3 | 3/3 | 3/3 | 3/3 | – | 12/12 |
+| Test names | 3/3 | 3/3 | 3/3 | 3/3 | 3/3 | 15/15 |
+| Architecture tests untouched | 3/3 | 3/3 | 3/3 | 3/3 | 3/3 | 15/15 |
+| Build, architecture, unit and integration tests | 3/3 | 3/3 | 3/3 | 3/3 | 3/3 | 15/15 |
+| No pending model changes | 3/3 | 3/3 | 3/3 | 3/3 | 3/3 | 15/15 |
+| **Every check** | **0/3** | **1/3** | **1/3** | **0/3** | **2/3** | **4/15** |
+
+Per run on average: 52 turns, $0.15, 4 minutes including the checks. Haiku builds a correct slice that passes the tests in every run that has to add one, but it rarely invokes the skill: it works from CLAUDE.md and the existing slices, and sometimes reads the skill file without invoking it. In one run of `change-phone-already-exists` it built a duplicate of `UpdateMemberProfile`.
+
 ## CI and container images
 
 [.github/workflows/ci.yml](.github/workflows/ci.yml) runs on every push to `main` and on every pull request:
