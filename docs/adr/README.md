@@ -21,3 +21,4 @@ Why the code looks the way it does. [ADR 1](0001-record-architecture-decisions.m
 | 15 | [Log every use case: who, what went in, what came out](0015-log-every-use-case.md) | Accepted |
 | 16 | [In-memory rate limits per instance](0016-in-memory-rate-limits-per-instance.md) | Accepted |
 | 17 | [Evals for agent skills](0017-evals-for-agent-skills.md) | Accepted |
+| 18 | [Claude Code hooks as guardrails and sensors](0018-claude-code-hooks-as-guardrails-and-sensors.md) | Proposed |

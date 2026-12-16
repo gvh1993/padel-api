@@ -18,6 +18,8 @@ aspire run                                                   # or: dotnet run --
 
 Before you call a change done: build, run the unit tests, and run the integration tests when the change touches Infrastructure, the API or the database.
 
+The Stop hook (`.claude/hooks/verify-dotnet.sh`) builds the solution and runs the unit and architecture tests whenever you finish a turn with changed code. If it blocks, fix the failure before you stop; if you cannot, say so. It does not run the integration tests: that is still on you. ([ADR 18](docs/adr/0018-claude-code-hooks-as-guardrails-and-sensors.md))
+
 ## Layout
 
 - `src/Padel.Domain`: aggregates, value objects, domain events. No dependencies.
