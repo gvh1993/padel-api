@@ -1,10 +1,10 @@
 <Project>
 
   <ItemGroup Label="Aspire">
-    <PackageVersion Include="Aspire.Hosting.AppHost" Version="17.0.0" />
-    <PackageVersion Include="Aspire.Hosting.Dotnet" Version="17.0.0" />
+    <PackageVersion Include="Aspire.Hosting.AppHost" Version="17.0.2" />
+    <PackageVersion Include="Aspire.Hosting.Dotnet" Version="17.0.2" />
     <PackageVersion Include="Aspire.Hosting.Keycloak" Version="17.0.0-preview.1.26567.5" />
-    <PackageVersion Include="Aspire.Hosting.PostgreSQL" Version="17.0.0" />
+    <PackageVersion Include="Aspire.Hosting.PostgreSQL" Version="17.0.2" />
     <PackageVersion Include="Microsoft.Extensions.Http.Resilience" Version="11.1.0" />
     <PackageVersion Include="Microsoft.Extensions.ServiceDiscovery" Version="11.1.0" />
   </ItemGroup>
@@ -53,6 +53,13 @@
     <PackageVersion Include="Microsoft.Testing.Extensions.TrxReport" Version="2.5.3" />
     <!-- TUnit's engine only: assertions come from AwesomeAssertions. -->
     <PackageVersion Include="TUnit.Engine" Version="1.95.10" />
+  </ItemGroup>
+
+  <!-- Not used by our code. Other packages bring in a version with a known vulnerability; these references raise it.
+       Remove one when the packages that need it no longer do so. -->
+  <ItemGroup Label="Security fixes for transitive packages">
+    <PackageVersion Include="Microsoft.Bcl.Cryptography" Version="10.0.16" />
+    <PackageVersion Include="YamlDotNet" Version="18.1.2" />
   </ItemGroup>
 
 </Project>
