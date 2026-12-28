@@ -53,6 +53,19 @@ The architecture tests enforce the layering and slice rules. When they fail, fix
   - do not mock repositories.
 - Integration tests share one API host and one set of containers. Every test creates its own data (unique emails and names), so tests can run in parallel and never depend on each other.
 
+## Pull requests
+
+Write the title and the first part for a product owner: someone who knows the goal, but not the code.
+
+- **Title:** the effect in plain words. Not "Add unique index on bookings", but "A court can no longer be booked twice for the same time".
+- **Start with these three headings**, together about 150 words at most:
+  1. **What was the problem?** What went wrong or was missing, and for whom? Give an example.
+  2. **What changes?** What do you notice after the merge? Say what happened before, and what happens now.
+  3. **What do you need to do or know?** The decision you ask for, the risk, and what is not tested. If there is nothing, say so.
+- **That part has no** file names, commands or unexplained technical terms.
+- **Below it** comes the heading **Technical details**, with everything a reviewer of the code needs.
+- Read the first part again when it is done. If you need the diff to understand it, rewrite it.
+
 ## Skills
 
 - `/add-use-case`: a new command or query with endpoint and tests.
