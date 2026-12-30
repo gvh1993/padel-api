@@ -58,7 +58,7 @@
   <!-- Not used by our code. Other packages bring in a version with a known vulnerability; these references raise it.
        Remove one when the packages that need it no longer do so. -->
   <ItemGroup Label="Security fixes for transitive packages">
-    <PackageVersion Include="Microsoft.Bcl.Cryptography" Version="10.0.16" />
+    <PackageVersion Include="Microsoft.Bcl.Cryptography" Version="11.0.1" />
     <PackageVersion Include="YamlDotNet" Version="18.1.2" />
   </ItemGroup>
 
