@@ -38,7 +38,7 @@
 
   <ItemGroup Label="Tests">
     <PackageVersion Include="AwesomeAssertions" Version="9.6.0" />
-    <PackageVersion Include="Soenneker.Utils.AutoBogus" Version="11.0.1069" />
+    <PackageVersion Include="Soenneker.Utils.AutoBogus" Version="11.0.1074" />
     <PackageVersion Include="Microsoft.AspNetCore.Mvc.Testing" Version="11.0.1" />
     <PackageVersion Include="Microsoft.Extensions.DependencyInjection" Version="11.0.1" />
     <PackageVersion Include="Microsoft.Extensions.Diagnostics.Testing" Version="11.1.0" />
@@ -52,7 +52,7 @@
     <PackageVersion Include="Microsoft.Testing.Extensions.CodeCoverage" Version="18.12.0" />
     <PackageVersion Include="Microsoft.Testing.Extensions.TrxReport" Version="2.5.3" />
     <!-- TUnit's engine only: assertions come from AwesomeAssertions. -->
-    <PackageVersion Include="TUnit.Engine" Version="1.95.10" />
+    <PackageVersion Include="TUnit.Engine" Version="1.96.0" />
   </ItemGroup>
 
   <!-- Not used by our code. Other packages bring in a version with a known vulnerability; these references raise it.
